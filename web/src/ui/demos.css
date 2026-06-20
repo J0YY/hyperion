@@ -1,0 +1,303 @@
+/* Demos gallery — self-contained styles for src/ui/demos.js.
+ * Aesthetic matches Hyperion: dark glass, cyan/green/warm accents,
+ * 'Space Grotesk' + 'IBM Plex Mono' (loaded globally via style.css).
+ * Reuses the global CSS custom properties (--accent, --current, --engine, ...). */
+
+/* ---------- trigger dock (bottom-center-left) ---------- */
+.demos-trigger {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%) translateX(-300px); /* nudged left of the route bar */
+  z-index: 15;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+
+  font-family: var(--sans, 'Space Grotesk', system-ui, sans-serif);
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink, #eaf2ff);
+
+  background: var(--glass-bg-strong, rgba(9, 14, 32, 0.78));
+  border: 1px solid var(--glass-border-hot, rgba(90, 230, 255, 0.4));
+  border-radius: 999px;
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.5), 0 0 18px rgba(73, 242, 255, 0.18);
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.demos-trigger:hover {
+  border-color: var(--accent, #49f2ff);
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.5), 0 0 26px rgba(73, 242, 255, 0.4);
+}
+.demos-trigger .demos-glyph { color: var(--accent, #49f2ff); font-size: 11px; }
+.demos-trigger.is-open { border-color: var(--accent, #49f2ff); }
+
+/* ---------- gallery panel ---------- */
+.demos-panel {
+  position: fixed;
+  left: 50%;
+  bottom: 70px;
+  transform: translateX(-50%) translateX(-300px);
+  z-index: 15;
+  width: 320px;
+
+  background: var(--glass-bg-strong, rgba(9, 14, 32, 0.78));
+  border: 1px solid var(--glass-border, rgba(120, 160, 255, 0.16));
+  border-radius: 16px;
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  padding: 16px 16px 14px;
+
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: bottom left;
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.demos-panel.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateX(-300px) translateY(-6px);
+}
+
+.demos-panel-title {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent, #49f2ff);
+  margin: 0 0 12px;
+}
+
+.demos-list { display: flex; flex-direction: column; gap: 10px; }
+
+.demo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 11px;
+  border: 1px solid var(--glass-border, rgba(120, 160, 255, 0.16));
+  border-radius: 11px;
+  background: rgba(120, 160, 255, 0.04);
+  transition: border-color 0.18s, background 0.18s;
+}
+.demo-item:hover {
+  border-color: var(--glass-border-hot, rgba(90, 230, 255, 0.4));
+  background: rgba(73, 242, 255, 0.06);
+}
+.demo-item-text { flex: 1; min-width: 0; }
+.demo-item-title {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink, #eaf2ff);
+  margin-bottom: 3px;
+}
+.demo-item-teaser {
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--dim, rgba(200, 220, 255, 0.55));
+}
+
+.demo-play {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #04121a;
+  background: var(--current, #46f0b0);
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 0 14px rgba(70, 240, 176, 0.45);
+  cursor: pointer;
+  transition: filter 0.18s, box-shadow 0.18s;
+}
+.demo-play:hover { filter: brightness(1.12); box-shadow: 0 0 20px rgba(70, 240, 176, 0.65); }
+
+/* ---------- stats card (centered-ish, right of stage rail) ---------- */
+.demos-card {
+  position: fixed;
+  left: 96px;
+  top: 50%;
+  transform: translateY(-50%) translateY(14px) scale(0.97);
+  z-index: 15;
+  width: 360px;
+  max-height: 84vh;
+  overflow-y: auto;
+
+  background: var(--glass-bg-strong, rgba(9, 14, 32, 0.78));
+  border: 1px solid var(--glass-border-hot, rgba(90, 230, 255, 0.4));
+  border-radius: 16px;
+  backdrop-filter: blur(20px) saturate(1.25);
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(73, 242, 255, 0.12);
+  padding: 18px 18px 16px;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.2, 0.85, 0.2, 1);
+}
+.demos-card.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) scale(1);
+}
+
+.demos-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.demos-card-title {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink, #eaf2ff);
+  line-height: 1.25;
+}
+.demos-card-sys {
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--accent, #49f2ff);
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+.demos-card-close {
+  flex: none;
+  width: 26px; height: 26px;
+  display: grid; place-items: center;
+  font-size: 16px; line-height: 1;
+  color: var(--dim, rgba(200, 220, 255, 0.55));
+  background: transparent;
+  border: 1px solid var(--glass-border, rgba(120, 160, 255, 0.16));
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.18s, border-color 0.18s;
+}
+.demos-card-close:hover { color: var(--ink); border-color: var(--glass-border-hot); }
+
+/* comparison + variable grid */
+.demos-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 7px 14px;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+.demos-row-label {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  color: var(--dim, rgba(200, 220, 255, 0.55));
+}
+.demos-row-val {
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 12.5px;
+  color: var(--ink, #eaf2ff);
+  text-align: right;
+  white-space: nowrap;
+}
+.demos-row-val.is-engine { color: var(--engine, #ff5470); }
+.demos-row-val.is-current { color: var(--current, #46f0b0); }
+.demos-row-val.is-warm { color: var(--accent-warm, #ff9a52); }
+.demos-row-val.is-accent { color: var(--accent, #49f2ff); }
+
+.demos-divider {
+  grid-column: 1 / -1;
+  height: 1px;
+  background: var(--glass-border, rgba(120, 160, 255, 0.16));
+  margin: 3px 0;
+}
+
+.demos-why {
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--dim, rgba(200, 220, 255, 0.7));
+  margin-bottom: 12px;
+}
+.demos-why b { color: var(--ink, #eaf2ff); font-weight: 600; }
+
+/* the thesis: unmissable "why infinite compute" callout */
+.demos-compute {
+  position: relative;
+  padding: 11px 12px 11px 34px;
+  border-radius: 11px;
+  border: 1px solid rgba(73, 242, 255, 0.45);
+  background: linear-gradient(
+    100deg,
+    rgba(73, 242, 255, 0.12),
+    rgba(70, 240, 176, 0.08)
+  );
+  font-family: var(--sans);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink, #eaf2ff);
+  box-shadow: inset 0 0 22px rgba(73, 242, 255, 0.1);
+}
+.demos-compute .bolt {
+  position: absolute;
+  left: 11px;
+  top: 10px;
+  font-size: 15px;
+  color: var(--accent, #49f2ff);
+  filter: drop-shadow(0 0 6px rgba(73, 242, 255, 0.8));
+  animation: demos-bolt-pulse 2.2s ease-in-out infinite;
+}
+.demos-compute .lede {
+  display: block;
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent, #49f2ff);
+  margin-bottom: 4px;
+}
+@keyframes demos-bolt-pulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+.demos-card-stop {
+  width: 100%;
+  margin-top: 14px;
+  padding: 9px 0;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink, #eaf2ff);
+  background: transparent;
+  border: 1px solid var(--glass-border, rgba(120, 160, 255, 0.16));
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.18s, color 0.18s, background 0.18s;
+}
+.demos-card-stop:hover {
+  border-color: var(--engine, #ff5470);
+  color: var(--engine, #ff5470);
+  background: rgba(255, 84, 112, 0.06);
+}
+
+@media (max-width: 720px) {
+  .demos-trigger, .demos-panel {
+    transform: translateX(-50%);
+    left: 50%;
+  }
+  .demos-panel.show { transform: translateX(-50%) translateY(-6px); }
+  .demos-card { left: 12px; right: 12px; width: auto; }
+}

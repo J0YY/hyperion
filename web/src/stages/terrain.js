@@ -68,9 +68,13 @@ export class TerrainStage extends Stage {
         } else {
           tmp.copy(cRidge).lerp(cPass, (t - 0.82) / 0.18);
         }
-        colors[k * 3] = tmp.r;
-        colors[k * 3 + 1] = tmp.g;
-        colors[k * 3 + 2] = tmp.b;
+        // Darkening curve so the broad mid-level surface stays deep and only the
+        // high ground (ridge / passes) actually glows — otherwise bloom turns
+        // the whole sheet white. Wells -> near-black, peaks -> full color.
+        const glow = 0.10 + 0.90 * Math.pow(t, 2.6);
+        colors[k * 3] = tmp.r * glow;
+        colors[k * 3 + 1] = tmp.g * glow;
+        colors[k * 3 + 2] = tmp.b * glow;
         k++;
       }
     }
@@ -80,7 +84,7 @@ export class TerrainStage extends Stage {
     const mat = new THREE.MeshStandardMaterial({
       vertexColors: true,
       emissive: 0xffffff,
-      emissiveIntensity: 0.85,
+      emissiveIntensity: 0.5,
       roughness: 0.55,
       metalness: 0.0,
       side: THREE.DoubleSide,
@@ -102,9 +106,9 @@ export class TerrainStage extends Stage {
     // --- additive wireframe contour overlay --------------------------------
     const wireGeo = new THREE.WireframeGeometry(geo);
     const wireMat = new THREE.LineBasicMaterial({
-      color: PALETTE.ridge,
+      color: PALETTE.pass,
       transparent: true,
-      opacity: 0.06,
+      opacity: 0.15,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -205,9 +209,9 @@ export class TerrainStage extends Stage {
       transparent: true,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
-      opacity: big ? 0.85 : 0.7,
+      opacity: big ? 0.55 : 0.45,
     }));
-    halo.scale.setScalar(radius * (big ? 6 : 5));
+    halo.scale.setScalar(radius * (big ? 3.6 : 3.2));
     halo.position.set(wx, wy, wz);
     halo.renderOrder = 1;
     this.group.add(halo);
@@ -217,8 +221,12 @@ export class TerrainStage extends Stage {
     super.enter(prev);
     const { coords, renderer } = this.app;
     const cx = coords.worldX(0.5);
-    renderer.tweenCamera([cx, 7, 12], [cx, -1, 0], 1.8);
-    renderer.setBloom({ strength: 1.1, radius: 0.85, threshold: 0.18 });
+    // Oblique low angle so the funnels read in 3D relief; the terrain sits
+    // around world Y -2..-6, so we look down and across it.
+    renderer.tweenCamera([cx - 2.5, 4.0, 10.5], [cx - 1.5, -3.4, 0], 1.8);
+    // Gentle bloom for this stage — the terrain is a broad sheet and full bloom
+    // washes it out. Only the bright passes / contours should glow.
+    renderer.setBloom({ strength: 0.55, radius: 0.7, threshold: 0.4 });
     this.app.setCaption(
       'The terrain of space. Gravity and rotation carve deep wells around each '
       + 'body and raise a rim between them — and the saddle <b>passes</b> at '

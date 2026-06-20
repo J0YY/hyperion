@@ -1,6 +1,10 @@
 # Hyperion
 
+**▶ Live demo: https://j0yy.github.io/hyperion/**
+
 Hyperion is an interactive and cinematic explanation of low-energy space transport in the Circular Restricted Three-Body Problem (CR3BP). It combines a Python physics pipeline, a Three.js web experience, and Manim scenes to show how Lagrange gateways, periodic orbits, invariant manifolds, and transport graphs form "currents" through the solar system.
+
+The premise: *imagine near-infinite compute.* The routes through the solar system are real and 300-year-old physics — the only thing between us and using them is the cost of searching a chaotic gravitational field. Hyperion builds the laptop-scale miniature of that search honestly (same method, lower resolution) and narrates what changes when compute is free.
 
 The current project is organized around two deliverables:
 
@@ -298,6 +302,22 @@ Partially implemented or placeholder:
 
 - Production-level route selection UI.
 - Automated browser visual tests.
+
+## Research Tab and Demos
+
+The web app includes two presentation layers on top of the five-stage instrument:
+
+- **Research tab** (top-right `▦ Research`) — a full-screen slide deck of the 13 rendered Manim chapters (chaos → CR3BP setup → potential → motion → Jacobi → Lagrange → gates → orbits → manifolds → connections → network → why-now), each auto-playing with a plain-language explanation of the physics beneath it.
+- **Demos** (bottom-left `▶ Demos`) — preset flythroughs that drive the 3D scene to a specific route and pop a stats card with the real variables (Δv, travel time, Jacobi energy, fuel saved) plus a "why infinite compute" callout: *Earth → Moon on the current*, *the free L1⇄L2 heteroclinic transfer*, and *the Sun–Earth gateway*. Every number is read live from the computed JSON.
+
+## Deployment
+
+The site deploys to GitHub Pages from `web/` via GitHub Actions (`.github/workflows/deploy.yml`). On every push to `main` the workflow runs `npm ci && npm run build` in `web/` and publishes `web/dist`. Vite is configured with `base: './'` so all asset and data fetches resolve correctly under the `/hyperion/` project subpath. Pages is set to the "GitHub Actions" build source; no `gh-pages` branch is needed.
+
+```bash
+# the build the workflow runs
+cd web && npm ci && npm run build   # outputs web/dist
+```
 
 ## Design Notes
 

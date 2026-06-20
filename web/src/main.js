@@ -19,6 +19,8 @@ import { createControlPanel } from './ui/controlPanel.js';
 import { createEquationPanel } from './ui/equationPanel.js';
 import { createRouteBar } from './ui/routeBar.js';
 import { createCaption } from './ui/caption.js';
+import { createResearchTab } from './ui/research.js';
+import { createDemoGallery } from './ui/demos.js';
 
 async function main() {
   const canvas = document.getElementById('stage');
@@ -43,6 +45,8 @@ async function main() {
   createEquationPanel(app, document.getElementById('equation-panel'));
   createRouteBar(app, document.getElementById('route-bar'));
   createCaption(app, document.getElementById('caption'));
+  createResearchTab(app);
+  createDemoGallery(app);
 
   // System switching (control panel emits 'request-system').
   app.bus.on('request-system', async (id) => {

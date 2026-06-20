@@ -117,7 +117,8 @@ class S01_Metaphor(HScene):
                 max_tip_length_to_length_ratio=0.32,
             )
             currents.add(arr)
-        self.play(LaggedStartMap(GrowArrow, currents, lag_ratio=0.12, run_time=1.2))
+        self.play(LaggedStart(*[GrowArrow(a) for a in currents],
+                              lag_ratio=0.12, run_time=1.2))
 
         sailing_label = VGroup(
             self.ttl("SAILING", scale=0.5, color=TEAL),
