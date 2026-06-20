@@ -1,0 +1,23 @@
+{
+  "systems": [
+    {
+      "id": "earth-moon",
+      "label": "Earth\u2013Moon",
+      "mu": 0.01215058560962404,
+      "file": "earth-moon.json",
+      "primary": "Earth",
+      "secondary": "Moon"
+    },
+    {
+      "id": "sun-earth",
+      "label": "Sun\u2013Earth",
+      "mu": 3.0034805965e-06,
+      "file": "sun-earth.json",
+      "primary": "Sun",
+      "secondary": "Earth"
+    }
+  ],
+  "default": "earth-moon",
+  "version": 1,
+  "generatedAt": "2026-06-20T22:29:15Z"
+}
