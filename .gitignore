@@ -20,3 +20,7 @@ video/hyperion_film.mp4
 
 # OS
 .DS_Store
+
+# Keep README as the only committed Markdown document.
+*.md
+!README.md
